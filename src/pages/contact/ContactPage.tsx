@@ -1,5 +1,5 @@
 
-import { ArrowLeft, Clock, Mail } from 'lucide-react';
+import { ArrowLeft, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import styles from './ContactPage.module.scss';

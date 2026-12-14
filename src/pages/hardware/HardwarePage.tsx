@@ -1,5 +1,5 @@
 
-import { ArrowLeft, Clock, Cpu } from 'lucide-react';
+import { ArrowLeft, Cpu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import styles from './HardwarePage.module.scss';
