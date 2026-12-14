@@ -1,0 +1,99 @@
+
+@use './variables' as *;
+
+:root {
+  --color-primary: #{$color-primary};
+  --color-primary-dark: #{$color-primary-dark};
+
+  --color-dark: #{$color-dark};
+  --color-dark-secondary: #{$color-dark-secondary};
+
+  --color-text: #{$color-text};
+  --color-muted: #{$color-muted};
+  --color-light-text: #{$color-light-text};
+
+  --color-white: #{$color-white};
+  --color-background: #{$color-background};
+  --color-background-alt: #{$color-background-alt};
+  --color-dark-background: #{$color-dark-background};
+
+  --color-border: #{$color-border};
+  --color-border-dark: #{$color-border-dark};
+
+  --font-primary: #{$font-primary};
+  --font-heading: #{$font-heading};
+
+  --container-width: #{$container-width};
+  --header-height: #{$header-height};
+
+  --transition: #{$transition};
+
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background: var(--color-background);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  color: var(--color-dark);
+  background: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 48px, var(--container-width));
+  margin-inline: auto;
+}
+
+@media (max-width: 576px) {
+  .container {
+    width: min(100% - 32px, var(--container-width));
+  }
+}
