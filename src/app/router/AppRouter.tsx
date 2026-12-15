@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
 import { SiteLayout } from '@/app/layouts/SiteLayout';
@@ -9,10 +10,14 @@ import { ServicesPage } from '@/pages/services/ServicesPage';
 import { IndustriesPage } from '@/pages/industries/IndustriesPage';
 import { AboutPage } from '@/pages/about/AboutPage';
 import { ContactPage } from '@/pages/contact/ContactPage';
+import { ComputersPage } from '@/pages/hardware/computers/ComputersPage';
+import { ComputerDetailsPage } from '@/pages/hardware/computers/ComputerDetailsPage';
+import { ScrollToTop } from './ScrollToTop';
 
 export function AppRouter() {
   return (
     <BrowserRouter>
+     <ScrollToTop />
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<HomePage />} />
@@ -23,6 +28,14 @@ export function AppRouter() {
           <Route path="/industries" element={<IndustriesPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
+
+          {/* Computers */}
+          <Route path="/hardware/computers" element={<ComputersPage />}
+          />
+
+          {/* Computer Details */}
+          <Route path="/hardware/computers/:id" element={<ComputerDetailsPage />}
+          />
         </Route>
       </Routes>
     </BrowserRouter>
