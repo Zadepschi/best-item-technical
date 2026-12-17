@@ -13,6 +13,8 @@ import { ContactPage } from '@/pages/contact/ContactPage';
 import { ComputersPage } from '@/pages/hardware/computers/ComputersPage';
 import { ComputerDetailsPage } from '@/pages/hardware/computers/ComputerDetailsPage';
 import { ScrollToTop } from './ScrollToTop';
+import AccessoriesPage from '@/pages/hardware/accessories/AccessoriesPage';
+import AccessoriesDetailsPage from '@/pages/hardware/accessories/AccessoriesDetailsPage';
 
 export function AppRouter() {
   return (
@@ -36,6 +38,15 @@ export function AppRouter() {
           {/* Computer Details */}
           <Route path="/hardware/computers/:id" element={<ComputerDetailsPage />}
           />
+          {/* Computer Accessories */}
+<Route
+  path="/hardware/computer-accessories"
+  element={<AccessoriesPage />}
+/>
+<Route
+  path="/hardware/computer-accessories/:id"
+  element={<AccessoriesDetailsPage />}
+/>
         </Route>
       </Routes>
     </BrowserRouter>
