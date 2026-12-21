@@ -1,7 +1,7 @@
 
 import { ArrowRight, Phone, Package } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
+import { Breadcrumbs } from '../../shared/breadcrumbs/Breadcrumbs';
 import styles from './HardwarePage.module.scss';
 
 const categories = [
@@ -82,16 +82,12 @@ const categories = [
 export function HardwarePage() {
   return (
     <main className={styles.hardwarePage}>
-      {/* Breadcrumbs */}
-      <div className={styles.breadcrumbs}>
-        <div className={styles.container}>
-          <Link to="/">Home</Link>
-          <span>/</span>
-          <span>Hardware</span>
-          <span>/</span>
-          <span>All Categories</span>
-        </div>
-      </div>
+      <Breadcrumbs
+  items={[
+    { label: 'Hardware' },
+    { label: 'All Categories' },
+  ]}
+/>
 
       {/* Hero */}
       <section className={styles.hero}>
