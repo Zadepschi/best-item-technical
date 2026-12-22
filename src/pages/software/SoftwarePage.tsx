@@ -198,7 +198,7 @@ export function SoftwarePage() {
           </div>
 
           <div className={styles.categoriesGrid}>
-            {categories.map((category, index) => {
+            {categories.map((category) => {
               const Icon = category.icon;
 
               return (
@@ -256,7 +256,7 @@ export function SoftwarePage() {
             </div>
 
             <div className={styles.familiesGrid}>
-              {softwareFamilies.map((family, index) => (
+              {softwareFamilies.map((family) => (
                 <div
                   className={styles.familyItem}
                   key={family}
