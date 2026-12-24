@@ -1,0 +1,22 @@
+@use './variables' as *;
+
+@mixin container {
+  width: min(100% - 48px, $container-width);
+  margin-inline: auto;
+
+  @media (max-width: $mobile) {
+    width: min(100% - 32px, $container-width);
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin respond-to($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
