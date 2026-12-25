@@ -24,6 +24,15 @@ import MonitorDetailsPage from '@/pages/hardware/monitors/MonitorDetailsPage';
 import NetworkingPage from '@/pages/hardware/networking/NetworkingPage';
 import NetworkingDetailsPage from '@/pages/hardware/networking/NetworkingDetailsPage';
 
+import { StoragePage } from '@/pages/hardware/storage/StoragePage';
+import { StorageDetailsPage } from '@/pages/hardware/storage/StorageDetailsPage';
+
+import { PrintersPage } from '@/pages/printers/PrintersPage';
+import { PrinterDetailsPage } from '@/pages/printers/PrinterDetailsPage';
+
+import { ServerPage } from '@/pages/servers/ServersPage';
+import { ServerDetailsPage } from '@/pages/servers/ServerDetailsPage';
+
 import { ScrollToTop } from './ScrollToTop';
 
 export function AppRouter() {
@@ -87,6 +96,33 @@ export function AppRouter() {
             path="/hardware/networking/:id"
             element={<NetworkingDetailsPage />}
           />
+
+          <Route
+  path="/hardware/storage-hard-drives"
+  element={<StoragePage />}
+/>
+<Route
+  path="/hardware/storage-hard-drives/:id"
+  element={<StorageDetailsPage />}
+/>
+
+<Route
+  path="/hardware/printers-supplies"
+  element={<PrintersPage />}
+/>
+
+<Route
+  path="/hardware/printers-supplies/:id"
+  element={<PrinterDetailsPage />}
+/>
+<Route
+  path="/hardware/servers"
+  element={<ServerPage />}
+/>
+<Route
+  path="/hardware/servers/:id"
+  element={<ServerDetailsPage />}
+/>
         </Route>
       </Routes>
     </BrowserRouter>

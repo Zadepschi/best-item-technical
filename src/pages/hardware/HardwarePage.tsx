@@ -1,5 +1,11 @@
-
-import { ArrowRight, Phone, Package } from 'lucide-react';
+import {
+  ArrowRight,
+  Phone,
+  ShieldCheck,
+  Layers,
+  Headset,
+  Truck,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../../shared/breadcrumbs/Breadcrumbs';
 import styles from './HardwarePage.module.scss';
@@ -19,7 +25,7 @@ const categories = [
   },
   {
     title: 'Monitors & Displays',
-     slug: 'monitors',
+    slug: 'monitors',
     description:
       'Professional monitors, 4K displays, USB-C screens, ultra-wide monitors, and conference displays.',
   },
@@ -79,17 +85,39 @@ const categories = [
   },
 ];
 
+const features = [
+  {
+    icon: ShieldCheck,
+    title: 'Trusted Brands',
+    description: 'Official products & support',
+  },
+  {
+    icon: Layers,
+    title: 'Business-Ready',
+    description: 'For offices, teams & enterprises',
+  },
+  {
+    icon: Headset,
+    title: 'Expert Guidance',
+    description: 'Help with selection & configuration',
+  },
+  {
+    icon: Truck,
+    title: 'Reliable Supply',
+    description: 'Fast and secure delivery',
+  },
+];
+
 export function HardwarePage() {
   return (
     <main className={styles.hardwarePage}>
       <Breadcrumbs
-  items={[
-    { label: 'Hardware' },
-    { label: 'All Categories' },
-  ]}
-/>
+        items={[
+          { label: 'Hardware' },
+          { label: 'All Categories' },
+        ]}
+      />
 
-      {/* Hero */}
       <section className={styles.hero}>
         <div className={styles.container}>
           <div className={styles.heroContent}>
@@ -123,22 +151,52 @@ export function HardwarePage() {
             </div>
 
             <div className={styles.heroNote}>
-              <span />
-              BUSINESS TECHNOLOGY SOURCING
+              <span className={styles.noteDot} />
+              <span>BUSINESS TECHNOLOGY SOURCING</span>
             </div>
           </div>
 
-          <div className={styles.heroDecoration} aria-hidden="true">
-            <div className={styles.decorationFrame}>
-              <Package size={88} strokeWidth={0.8} />
+          <div className={styles.heroVisual}>
+            <div className={styles.visualGlow} />
+
+            <div className={styles.visualImage}>
+              <img
+                src="/images/home/sistem.png"
+                alt="Professional IT server infrastructure"
+              />
             </div>
-            <span className={styles.decorationLabel}>HARDWARE</span>
-            <span className={styles.decorationLine} />
+
+            <div className={styles.visualFade} />
+
+            <div className={styles.heroFeatures}>
+              {features.map((feature) => {
+                const Icon = feature.icon;
+
+                return (
+                  <div className={styles.heroFeature} key={feature.title}>
+                    <Icon size={34} strokeWidth={1.6} />
+
+                    <div>
+                      <h3>{feature.title}</h3>
+                      <p>{feature.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className={styles.visualCorner} />
+
+            <div className={styles.visualOverlay}>
+              <span>BIT / HARDWARE</span>
+              <span>BUSINESS INFRASTRUCTURE</span>
+            </div>
           </div>
         </div>
+
+        <div className={styles.heroDecoration} />
       </section>
 
-      {/* Categories */}
       <section className={styles.categories} id="categories">
         <div className={styles.container}>
           <div className={styles.sectionHeading}>
@@ -158,13 +216,16 @@ export function HardwarePage() {
           </div>
 
           <div className={styles.categoryGrid}>
-            {categories.map((category) => (
+            {categories.map((category, index) => (
               <Link
                 to={`/hardware/${category.slug}`}
                 className={styles.categoryCard}
                 key={category.slug}
               >
                 <div className={styles.cardTop}>
+                  <span>
+                    {String(index + 1).padStart(2, '0')} / HARDWARE
+                  </span>
 
                   <ArrowRight
                     size={19}
@@ -178,12 +239,12 @@ export function HardwarePage() {
 
                 <span className={styles.cardBottom}>
                   EXPLORE CATEGORY
+                  <ArrowRight size={15} />
                 </span>
               </Link>
             ))}
           </div>
 
-          {/* Quote CTA */}
           <div className={styles.quoteSection}>
             <div className={styles.quoteContent}>
               <span className={styles.eyebrow}>
